@@ -19,6 +19,30 @@ DIGER_GELIR = "Diğer Gelir"
 NOTR_KATEGORILER = {"Transfer", "BES ve Birikim"}  # BES katkısı tüketim değil birikimdir
 # Gelir sayılmayan girişler.
 GELIR_DISI = {"Transfer", "İade"}
+# Banka hesabına başkalarından gelen para ve hesaptan çekilen / gönderilen para
+GELEN_TRANSFER = "Gelen Transfer"
+PARA_CEKME = "Para Çekme"
+_CEKME = re.compile(r"\bATM\b|NAKIT|PARA CEK|CEKIM|HAVALE|\bEFT\b|\bFAST\b|GIDEN|GONDER|"
+                    r"PARA TRANSFER|KOLAY ADRES|IBAN")
+
+
+def hesap_akislari(df: pd.DataFrame) -> pd.DataFrame:
+    """Banka hesabı (vadesiz) hareketlerinde, elle değiştirilmemiş satırlar için:
+    maaş/iade/faiz/kendi hesaplar arası dışındaki girişler 'Gelen Transfer'; ATM'den çekilen ya da
+    havale/EFT/FAST ile gönderilen ve başka bir kategoriye girmeyen çıkışlar 'Para Çekme' olur.
+    Kart ödemeleri 'Transfer' kalır (harcama kart ekstresinden zaten sayılır)."""
+    df = df.copy()
+    hesap = (df["kaynak_turu"].eq("hesap") if "kaynak_turu" in df.columns
+             else pd.Series(True, index=df.index))
+    if "elle" in df.columns:
+        hesap &= df["elle"].fillna(0).astype(int).eq(0)
+    korunan = {"Maaş", "İade", "Faiz ve Getiri", "Transfer", "BES ve Birikim", PARA_CEKME}
+    giris = hesap & (df["tutar"] > 0) & ~df["kategori"].isin(korunan)
+    df.loc[giris, "kategori"] = GELEN_TRANSFER
+    cikis = hesap & (df["tutar"] < 0) & df["kategori"].isin({DIGER_GIDER, "Nakit Çekim"}) & \
+        df["aciklama"].map(lambda a: bool(_CEKME.search(sade(str(a)))))
+    df.loc[cikis, "kategori"] = PARA_CEKME
+    return df
 
 
 @dataclass

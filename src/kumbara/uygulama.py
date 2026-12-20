@@ -1,6 +1,7 @@
 """kumbara paneli:  kumbara panel   (eski ayrıntılı panel: kumbara panel --ayrintili)
 
-İki sayfa: "Bu ayın planı" (kart ekstresi + bu ayki gelir → birikim → hedefe göre portföy) ve
+Üç sayfa: "Bu ayın planı" (kart ekstresi + bu ayki gelir → birikim → hedefe göre portföy),
+"Harcamalarım" (kart dönemleri, dönem içi işlemler, gelen transfer / para çekme, aylık dağılım) ve
 "Birikimlerim" (varlıklar, adet/gram, canlı değerleme). Panel dili seçilen ülkeden gelir.
 """
 
@@ -13,6 +14,7 @@ from kumbara.depo import veri_dizini
 from kumbara.dil import dil_kodu, t
 from kumbara.ortak import Baglam, ayar_kaydet, ayarlar
 from kumbara.sayfa_birikim import goster as birikim_sayfasi
+from kumbara.sayfa_harcama import goster as harcama_sayfasi
 from kumbara.sayfa_plan import goster as plan_sayfasi
 from kumbara.ulke import ULKELER, ulke_uygula
 
@@ -30,6 +32,7 @@ ulke = ulke_uygula(ulke_kodu)
 
 sayfa = st.navigation([
     st.Page(plan_sayfasi, title=t(dil, "sayfa_plan"), icon="🧮", default=True),
+    st.Page(harcama_sayfasi, title=t(dil, "sayfa_harcama"), icon="📊", url_path="harcamalarim"),
     st.Page(birikim_sayfasi, title=t(dil, "sayfa_birikim"), icon="💰", url_path="birikimlerim"),
 ])
 

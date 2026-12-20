@@ -45,7 +45,7 @@ To build the desktop app yourself, run `pip install ".[panel]" pyinstaller`, the
 uv run kumbara panel
 ```
 
-Pick your country at the top of the sidebar; the panel switches language with it. There are two pages.
+Pick your country at the top of the sidebar; the panel switches language with it. There are three pages.
 
 **This month's plan**
 
@@ -61,6 +61,18 @@ Pick your country at the top of the sidebar; the panel switches language with it
 
    You then get this month's shopping list by asset class with example funds for each class. In Turkey these are the three TEFAS funds with the best one-year return. In the US, UK and Germany they are common low-cost ETFs on NYSE/Nasdaq, the London Stock Exchange or Xetra, shown with live 1-month, 1-year and 3-year price returns.
 6. **What I bought this month:** Record your purchases; they are added to *My savings* (on top of the same asset in the same goal) and compared with the suggested amount. A purchase can be undone.
+
+**My spending**
+
+Keeps your card and bank transactions on your computer so you can come back any time:
+
+1. **Cards and closing days:** Enter each card's statement closing day (day of the month). A statement covers the previous period, so the closing day decides which period, and which month, each transaction belongs to. If a PDF statement shows its closing date, the closing day is filled in automatically.
+2. **Upload:** Upload card statements (closed periods), current-period transactions (screenshots or files) and your bank account statement. When a statement arrives, the matching current-period entries are replaced by the statement's lines (same amount, at most 3 days apart), so nothing is counted twice.
+3. **Add by hand:** Card purchases not on a statement yet, money received from others (*Incoming transfer*), cash withdrawals or money sent (*Withdrawal*), and salary.
+4. **Salary:** Set your monthly salary and raises. It counts as income in months where the bank statement shows no salary.
+5. **Monthly summary:** For each month you see salary, incoming transfers, spending, withdrawals and what is left over. You also see spending by category, a day-by-day chart, the last 12 months and the month's transactions; you can change categories (learned for the same shop) or delete entries. Each transaction counts on its own date; instalments count in the month they appear on a statement. Card payments and transfers between your own accounts are not counted as spending.
+
+In the bank account statement, money from others is recorded as *Incoming transfer*, and cash withdrawals and money sent by transfer as *Withdrawal*.
 
 **My savings**
 

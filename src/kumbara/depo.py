@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS varlik_gecmisi (
     tarih TEXT PRIMARY KEY, toplam REAL NOT NULL, maliyet REAL, detay TEXT
 );
 CREATE TABLE IF NOT EXISTS piyasa_gecmisi (zaman TEXT PRIMARY KEY, veri TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS kartlar (ad TEXT PRIMARY KEY, kesim_gunu INTEGER);
 CREATE TABLE IF NOT EXISTS alimlar (
     id INTEGER PRIMARY KEY AUTOINCREMENT, tarih TEXT NOT NULL, tur TEXT NOT NULL, kod TEXT NOT NULL,
     miktar REAL NOT NULL, tutar REAL NOT NULL, hedef TEXT, varlik_id INTEGER
@@ -282,6 +283,45 @@ class Depo:
         for k in ("taksit_no", "taksit_toplam"):
             df[k] = df[k].astype("Int64")
         return df
+
+    def islem_elle(self, tarih: date, aciklama: str, tutar: float, hesap: str, kaynak_turu: str,
+                   kategori: str | None = None, donem_ici: bool = False, elle: bool = True) -> str:
+        """Elle girilen tek işlem (eksi = para çıkışı). Kart harcaması dönem içi girilirse ekstre
+        yüklenince ekstredeki satırla (aynı tutar, en çok 3 gün fark) yer değiştirir; elle verilen
+        kategori ekstre satırına taşınır."""
+        import uuid
+        islem_id = "elle-" + uuid.uuid4().hex[:12]
+        self.islem_ekle(pd.DataFrame([{
+            "islem_id": islem_id, "tarih": tarih, "aciklama": aciklama.strip() or "-",
+            "tutar": round(float(tutar), 2), "hesap": hesap, "kaynak": "elle",
+            "taksit_no": None, "taksit_toplam": None, "kategori": kategori,
+            "kaynak_turu": kaynak_turu, "donem_ici": donem_ici}]))
+        if kategori and elle:  # kullanıcının seçtiği kategori sonradan kurallarla değişmesin
+            self.kategori_ata(islem_id, kategori)
+        return islem_id
+
+    def islem_sil(self, islem_id: str) -> int:
+        c = self.bag.execute("DELETE FROM islemler WHERE islem_id = ?", (islem_id,))
+        self.bag.commit()
+        return c.rowcount
+
+    # --- kartlar (hesap kesim günleri) ---
+    def kart_kaydet(self, ad: str, kesim_gunu: int | None) -> None:
+        self.bag.execute("INSERT OR REPLACE INTO kartlar VALUES (?,?)",
+                         (ad, int(kesim_gunu) if kesim_gunu else None))
+        self.bag.commit()
+
+    def kart_sil(self, ad: str) -> None:
+        self.bag.execute("DELETE FROM kartlar WHERE ad = ?", (ad,))
+        self.bag.commit()
+
+    def kartlar(self) -> dict[str, int | None]:
+        """Kart adı -> kesim günü; kayıtlı kartlarla işlemlerde görünen kartların birleşimi."""
+        kayitli = dict(self.bag.execute("SELECT ad, kesim_gunu FROM kartlar ORDER BY ad"))
+        gorulen = [h for (h,) in self.bag.execute(
+            "SELECT DISTINCT hesap FROM islemler WHERE kaynak_turu = 'kart' AND hesap IS NOT NULL "
+            "ORDER BY hesap")]
+        return {**{h: None for h in gorulen}, **kayitli}
 
     def kategori_ata(self, islem_id: str, kategori: str) -> None:
         self.bag.execute("UPDATE islemler SET kategori=?, elle=1 WHERE islem_id=?",

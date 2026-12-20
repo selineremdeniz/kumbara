@@ -481,3 +481,27 @@ def ekstre_toplami(yol: str | Path, sifre: str | None = None) -> tuple[float, st
                 if t:
                     return abs(_tutar_coz(t[0])[0]), etiket
     return None
+
+
+_KESIM_TARIHI = re.compile(r"HESAP KESIM(?: TARIHI)?|EKSTRE KESIM(?: TARIHI)?|KESIM TARIHI")
+_TARIH_METNI = re.compile(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})\b")
+
+
+def hesap_kesim_tarihi(yol: str | Path, sifre: str | None = None) -> date | None:
+    """PDF ekstrede yazan hesap kesim tarihi (yoksa None). Kartın kesim gününü bulmak için."""
+    satirlar, _ = _metin_ve_tablolar(Path(yol), sifre)
+    a = [_ascii(str(s)) for s in satirlar]
+    for i, x in enumerate(a):
+        m = _KESIM_TARIHI.search(x)
+        if not m or "SONRAKI" in x:
+            continue
+        for aday in (x[m.end():], a[i + 1] if i + 1 < len(a) else ""):
+            t = _TARIH_METNI.search(aday)
+            if t:
+                gun, ay, yil = int(t[1]), int(t[2]), int(t[3])
+                yil += 2000 if yil < 100 else 0
+                try:
+                    return date(yil, ay, gun)
+                except ValueError:
+                    continue
+    return None

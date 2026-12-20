@@ -30,6 +30,65 @@ METINLER: dict[str, dict[str, str]] = {
         "alim_eklendi": "Birikimlerinize eklendi: {x}", "alim_liste": "Bu ay eklenen alımlar",
         "alim_toplam": "Bu ay yatırdığınız: {x} · önerilen: {y}", "alim_sil": "Seçili alımı geri al",
         "alim_eksik": "Miktar ya da tutar girin.", "c_tarih_alim": "Tarih",
+        "sayfa_harcama": "Harcamalarım",
+        "h_aciklama": "Kart ekstrelerinizi ve dönem içi işlemlerinizi, banka hesabı dökümünüzü yükleyin "
+                      "ya da elle ekleyin. Her şey bu bilgisayarda saklanır; istediğiniz zaman dönüp "
+                      "ay ay ve gün gün harcamalarınızı, gelirinizi ve para çekmelerinizi görün.",
+        "h_kartlar": "1 · Kartlarım ve hesap kesim günleri",
+        "h_kartlar_aciklama": "Ekstre bir önceki dönemi gösterir. Dönemleri doğru ayırmak için her "
+                              "kartın hesap kesim gününü (ayın kaçıncı günü) girin; PDF ekstrede "
+                              "yazıyorsa kendiliğinden bulunur.",
+        "h_kart": "Kart", "c_kesim": "Kesim günü (1–31)", "h_kart_kaydet": "Kartları kaydet",
+        "h_kesim_eksik": "Kesim günü girilmemiş kartlar: {x}. Taksitler tahminle aya dağıtılıyor.",
+        "h_yukle": "2 · Ekstre ya da dönem içi işlemler yükle",
+        "h_hesap_sec": "Hangi kart ya da hesap?", "h_yeni_kart": "➕ Yeni kart",
+        "h_banka_hesabi": "Banka hesabım (vadesiz)", "h_banka_ad": "Banka hesabım",
+        "h_yeni_kart_adi": "Kartın adı (ör. Yapı Kredi)", "h_dosya_turu": "Bu dosya",
+        "h_ekstre": "Ekstre (kesinleşmiş dönem)",
+        "h_donem_ici": "Dönem içi işlemler (henüz ekstreye girmedi)",
+        "h_dosyalar": "PDF, JPG, PNG, CSV ya da XLSX", "h_kaydet_yukle": "Yükle ve kaydet",
+        "h_rapor": "{dosya}: {n} yeni işlem kaydedildi.",
+        "h_rapor_kesin": " {n} dönem içi kayıt ekstredeki haliyle değiştirildi.",
+        "h_rapor_zaten": " {n} kayıt zaten ekstrede vardı, eklenmedi.",
+        "h_kesim_bulundu": "Ekstrede hesap kesim tarihi {t} yazıyor; {kart} için kesim günü {g} "
+                           "olarak kaydedildi.",
+        "h_hesap_notu": "Hesap dökümünde başkalarından gelen paralar 'Gelen Transfer', ATM'den çekilen "
+                        "ya da havale/EFT/FAST ile gönderilen paralar 'Para Çekme' olur. Kart ödemeleri "
+                        "sayılmaz; o harcamalar kart ekstresinden gelir.",
+        "h_elle": "3 · Elle ekle", "h_elle_tur": "Ne eklemek istiyorsunuz?",
+        "h_t_kart": "Kart harcaması", "h_t_gelen": "Gelen transfer", "h_t_cekme": "Para çekme",
+        "h_t_maas": "Maaş", "h_tarih": "Tarih", "h_tutar": "Tutar ({s})",
+        "h_aciklama_alan": "Açıklama (işyeri ya da kimden geldiği)",
+        "h_kategori": "Kategori (yalnız kart harcaması)", "h_otomatik": "Açıklamadan bul",
+        "h_ekle": "Ekle", "h_eklendi": "Eklendi: {x}", "h_tutar_gir": "Tutarı girin.",
+        "h_kart_yok": "Önce yukarıda bir kart ekleyin.",
+        "h_elle_notu": "Elle girdiğiniz kart harcaması dönem içi sayılır; ekstreyi yükleyince "
+                       "ekstredeki satırla (aynı tutar, en çok 3 gün fark) yer değiştirir, iki kez "
+                       "sayılmaz.",
+        "h_maas": "Maaşım",
+        "h_maas_aciklama": "Hesap dökümünde maaş görünmeyen aylarda bu tutar gelir sayılır. Zam için "
+                           "yeni tutarı ve başladığı ayı girin.",
+        "h_maas_tutar": "Aylık net maaş ({s})", "h_maas_bas": "Hangi aydan itibaren",
+        "h_maas_kaydet": "Maaşı kaydet", "h_maas_simdi": "Bu ayki maaş: {x}",
+        "h_maas_yok": "Maaş tanımlı değil.", "h_maas_tarihce": "{ay} itibarıyla {x}",
+        "h_maas_hep": "başlangıçtan beri {x}",
+        "h_durum": "4 · Kartlarımın dönemleri", "h_bu_donem": "Bu dönem ({a} – {b})",
+        "h_son_ekstre": "Son ekstre dönemi ({a} – {b})", "h_kesime": "Kesime {n} gün",
+        "h_durum_bos": "Kesim günü girilen kart yok.",
+        "h_ozet": "5 · Aylık özet", "h_ay": "Ay",
+        "m_maas": "Maaş", "m_gelen": "Gelen transfer", "m_harcama": "Harcamalar",
+        "m_cekme": "Para çekme", "m_net": "Kalan",
+        "h_maas_tanimli": "Bu ay hesap dökümünde maaş yok; 'Maaşım'da tanımlı tutar kullanıldı.",
+        "h_dagilim": "Harcama dağılımı", "h_gunluk": "Gün gün", "h_trend": "Son 12 ay",
+        "s_gelir": "Gelir", "s_cikis": "Harcama + para çekme", "s_harcama": "Harcama",
+        "s_cekme": "Para çekme",
+        "h_islemler": "6 · Ayın işlemleri", "c_hesap": "Kart / hesap", "c_aciklama": "Açıklama",
+        "c_tarih_islem": "Tarih", "c_etkin": "Sayıldığı tarih", "c_donem_ici": "Dönem içi",
+        "c_sil": "Sil", "h_ogren": "Kategori değişikliğini aynı işyerinin tüm işlemlerine uygula",
+        "h_degisiklik_kaydet": "Değişiklikleri kaydet",
+        "h_bos": "Henüz işlem yok. Ekstre ya da dönem içi işlem yükleyin veya elle ekleyin.",
+        "h_taksit_notu": "Taksitler ekstreye girdikleri aya, diğer işlemler kendi tarihine yazılır.",
+        "h_ay_bos": "Bu ayda işlem yok.",
         "sayfa_plan": "Bu ayın planı", "sayfa_birikim": "Birikimlerim",
         "ayarlar": "Ayarlar", "ulke": "Ülke", "canli_tcmb": "Canlı TCMB verisi",
         "enflasyon": "Yıllık enflasyon varsayımı (%)",
@@ -165,6 +224,70 @@ METINLER: dict[str, dict[str, str]] = {
         "alim_toplam": "Invested this month: {x} · suggested: {y}",
         "alim_sil": "Undo selected purchase", "alim_eksik": "Enter a quantity or an amount.",
         "c_tarih_alim": "Date",
+        "sayfa_harcama": "My spending",
+        "h_aciklama": "Upload your card statements, current-period transactions and bank account "
+                      "statement, or add them by hand. Everything is stored on this computer, so you "
+                      "can come back any time to see your spending, income and withdrawals by month "
+                      "and day.",
+        "h_kartlar": "1 · My cards and statement closing days",
+        "h_kartlar_aciklama": "A statement covers the previous period. To split periods correctly, "
+                              "enter each card's statement closing day (day of the month); it is "
+                              "filled in automatically when the PDF statement shows it.",
+        "h_kart": "Card", "c_kesim": "Closing day (1–31)", "h_kart_kaydet": "Save cards",
+        "h_kesim_eksik": "No closing day for: {x}. Instalments are assigned to months by estimate.",
+        "h_yukle": "2 · Upload a statement or current-period transactions",
+        "h_hesap_sec": "Which card or account?", "h_yeni_kart": "➕ New card",
+        "h_banka_hesabi": "My bank account (current account)", "h_banka_ad": "My bank account",
+        "h_yeni_kart_adi": "Card name (e.g. Visa Gold)", "h_dosya_turu": "This file is",
+        "h_ekstre": "A statement (closed period)",
+        "h_donem_ici": "Current-period transactions (not on a statement yet)",
+        "h_dosyalar": "PDF, JPG, PNG, CSV or XLSX", "h_kaydet_yukle": "Upload and save",
+        "h_rapor": "{dosya}: {n} new transactions saved.",
+        "h_rapor_kesin": " {n} current-period entries replaced by the statement's version.",
+        "h_rapor_zaten": " {n} entries were already on the statement and were skipped.",
+        "h_kesim_bulundu": "The statement shows closing date {t}; closing day {g} saved for {kart}.",
+        "h_hesap_notu": "In the bank account statement, money received from others becomes "
+                        "'Incoming transfer'; cash withdrawals and money sent by transfer become "
+                        "'Withdrawal'. Card payments are not counted; that spending comes from the card "
+                        "statement.",
+        "h_elle": "3 · Add by hand", "h_elle_tur": "What do you want to add?",
+        "h_t_kart": "Card purchase", "h_t_gelen": "Incoming transfer", "h_t_cekme": "Withdrawal",
+        "h_t_maas": "Salary", "h_tarih": "Date", "h_tutar": "Amount ({s})",
+        "h_aciklama_alan": "Description (shop or who sent it)",
+        "h_kategori": "Category (card purchases only)", "h_otomatik": "From description",
+        "h_ekle": "Add", "h_eklendi": "Added: {x}", "h_tutar_gir": "Enter an amount.",
+        "h_kart_yok": "Add a card above first.",
+        "h_elle_notu": "A card purchase you add by hand counts as current period; when you upload the "
+                       "statement it is replaced by the statement line (same amount, at most 3 days "
+                       "apart), so it is never counted twice.",
+        "h_maas": "My salary",
+        "h_maas_aciklama": "In months where the bank statement shows no salary, this amount counts as "
+                           "income. For a raise, enter the new amount and the month it starts.",
+        "h_maas_tutar": "Monthly net salary ({s})", "h_maas_bas": "Starting from",
+        "h_maas_kaydet": "Save salary", "h_maas_simdi": "This month's salary: {x}",
+        "h_maas_yok": "No salary set.", "h_maas_tarihce": "{x} from {ay}",
+        "h_maas_hep": "{x} from the start",
+        "h_durum": "4 · My card periods", "h_bu_donem": "This period ({a} – {b})",
+        "h_son_ekstre": "Last statement period ({a} – {b})", "h_kesime": "{n} days to closing",
+        "h_durum_bos": "No card has a closing day yet.",
+        "h_ozet": "5 · Monthly summary", "h_ay": "Month",
+        "m_maas": "Salary", "m_gelen": "Incoming transfers", "m_harcama": "Spending",
+        "m_cekme": "Withdrawals", "m_net": "Left over",
+        "h_maas_tanimli": "No salary on this month's bank statement; the amount set in 'My salary' "
+                          "was used.",
+        "h_dagilim": "Spending by category", "h_gunluk": "Day by day", "h_trend": "Last 12 months",
+        "s_gelir": "Income", "s_cikis": "Spending + withdrawals", "s_harcama": "Spending",
+        "s_cekme": "Withdrawals",
+        "h_islemler": "6 · This month's transactions", "c_hesap": "Card / account",
+        "c_aciklama": "Description", "c_tarih_islem": "Date", "c_etkin": "Counted on",
+        "c_donem_ici": "Current period", "c_sil": "Delete",
+        "h_ogren": "Apply category changes to all transactions from the same shop",
+        "h_degisiklik_kaydet": "Save changes",
+        "h_bos": "No transactions yet. Upload a statement or current-period transactions, or add "
+                 "them by hand.",
+        "h_taksit_notu": "Instalments are counted in the month they appear on a statement; other "
+                         "transactions on their own date.",
+        "h_ay_bos": "No transactions this month.",
         "sayfa_plan": "This month's plan", "sayfa_birikim": "My savings",
         "ayarlar": "Settings", "ulke": "Country", "canli_tcmb": "Live CBRT data",
         "enflasyon": "Annual inflation assumption (%)",
@@ -299,6 +422,67 @@ METINLER: dict[str, dict[str, str]] = {
         "alim_toplam": "Diesen Monat angelegt: {x} · empfohlen: {y}",
         "alim_sil": "Ausgewählten Kauf rückgängig machen",
         "alim_eksik": "Menge oder Betrag eingeben.", "c_tarih_alim": "Datum",
+        "sayfa_harcama": "Meine Ausgaben",
+        "h_aciklama": "Laden Sie Kartenabrechnungen, laufende Umsätze und Kontoauszüge hoch oder "
+                      "erfassen Sie sie von Hand. Alles bleibt auf diesem Computer; sehen Sie jederzeit "
+                      "Ausgaben, Einnahmen und Abhebungen nach Monat und Tag.",
+        "h_kartlar": "1 · Meine Karten und Abrechnungstage",
+        "h_kartlar_aciklama": "Eine Abrechnung zeigt den vorigen Zeitraum. Geben Sie für jede Karte "
+                              "den Abrechnungstag (Tag im Monat) ein; steht er in der PDF-Abrechnung, "
+                              "wird er automatisch erkannt.",
+        "h_kart": "Karte", "c_kesim": "Abrechnungstag (1–31)", "h_kart_kaydet": "Karten speichern",
+        "h_kesim_eksik": "Kein Abrechnungstag für: {x}. Raten werden geschätzt zugeordnet.",
+        "h_yukle": "2 · Abrechnung oder laufende Umsätze hochladen",
+        "h_hesap_sec": "Welche Karte oder welches Konto?", "h_yeni_kart": "➕ Neue Karte",
+        "h_banka_hesabi": "Mein Girokonto", "h_banka_ad": "Mein Girokonto",
+        "h_yeni_kart_adi": "Name der Karte (z. B. Visa)", "h_dosya_turu": "Diese Datei ist",
+        "h_ekstre": "Eine Abrechnung (abgeschlossener Zeitraum)",
+        "h_donem_ici": "Laufende Umsätze (noch nicht abgerechnet)",
+        "h_dosyalar": "PDF, JPG, PNG, CSV oder XLSX", "h_kaydet_yukle": "Hochladen und speichern",
+        "h_rapor": "{dosya}: {n} neue Umsätze gespeichert.",
+        "h_rapor_kesin": " {n} laufende Umsätze durch die Abrechnung ersetzt.",
+        "h_rapor_zaten": " {n} Umsätze standen schon in der Abrechnung und wurden übersprungen.",
+        "h_kesim_bulundu": "Die Abrechnung nennt den Abrechnungstag {t}; Tag {g} für {kart} "
+                           "gespeichert.",
+        "h_hesap_notu": "Im Kontoauszug werden Eingänge von anderen zu 'Eingehende Überweisung', "
+                        "Barabhebungen und ausgehende Überweisungen zu 'Abhebung'. Kartenzahlungen "
+                        "zählen nicht; diese Ausgaben kommen aus der Kartenabrechnung.",
+        "h_elle": "3 · Von Hand erfassen", "h_elle_tur": "Was möchten Sie erfassen?",
+        "h_t_kart": "Kartenzahlung", "h_t_gelen": "Eingehende Überweisung", "h_t_cekme": "Abhebung",
+        "h_t_maas": "Gehalt", "h_tarih": "Datum", "h_tutar": "Betrag ({s})",
+        "h_aciklama_alan": "Beschreibung (Geschäft oder Absender)",
+        "h_kategori": "Kategorie (nur Kartenzahlungen)", "h_otomatik": "Aus Beschreibung",
+        "h_ekle": "Erfassen", "h_eklendi": "Erfasst: {x}", "h_tutar_gir": "Betrag eingeben.",
+        "h_kart_yok": "Legen Sie oben zuerst eine Karte an.",
+        "h_elle_notu": "Eine von Hand erfasste Kartenzahlung gilt als laufend; beim Hochladen der "
+                       "Abrechnung wird sie durch die Abrechnungszeile ersetzt (gleicher Betrag, "
+                       "höchstens 3 Tage Abstand) und nie doppelt gezählt.",
+        "h_maas": "Mein Gehalt",
+        "h_maas_aciklama": "In Monaten ohne Gehalt im Kontoauszug zählt dieser Betrag als Einnahme. "
+                           "Für eine Erhöhung den neuen Betrag und den Startmonat eingeben.",
+        "h_maas_tutar": "Monatliches Nettogehalt ({s})", "h_maas_bas": "Ab Monat",
+        "h_maas_kaydet": "Gehalt speichern", "h_maas_simdi": "Gehalt diesen Monat: {x}",
+        "h_maas_yok": "Kein Gehalt festgelegt.", "h_maas_tarihce": "{x} ab {ay}",
+        "h_maas_hep": "{x} von Anfang an",
+        "h_durum": "4 · Meine Abrechnungszeiträume", "h_bu_donem": "Dieser Zeitraum ({a} – {b})",
+        "h_son_ekstre": "Letzte Abrechnung ({a} – {b})", "h_kesime": "Noch {n} Tage bis zur Abrechnung",
+        "h_durum_bos": "Noch keine Karte mit Abrechnungstag.",
+        "h_ozet": "5 · Monatsübersicht", "h_ay": "Monat",
+        "m_maas": "Gehalt", "m_gelen": "Eingehende Überweisungen", "m_harcama": "Ausgaben",
+        "m_cekme": "Abhebungen", "m_net": "Übrig",
+        "h_maas_tanimli": "Kein Gehalt im Kontoauszug dieses Monats; der Betrag aus 'Mein Gehalt' "
+                          "wurde verwendet.",
+        "h_dagilim": "Ausgaben nach Kategorie", "h_gunluk": "Tag für Tag", "h_trend": "Letzte 12 Monate",
+        "s_gelir": "Einnahmen", "s_cikis": "Ausgaben + Abhebungen", "s_harcama": "Ausgaben",
+        "s_cekme": "Abhebungen",
+        "h_islemler": "6 · Umsätze des Monats", "c_hesap": "Karte / Konto", "c_aciklama": "Beschreibung",
+        "c_tarih_islem": "Datum", "c_etkin": "Gezählt am", "c_donem_ici": "Laufend", "c_sil": "Löschen",
+        "h_ogren": "Kategorieänderung auf alle Umsätze desselben Geschäfts anwenden",
+        "h_degisiklik_kaydet": "Änderungen speichern",
+        "h_bos": "Noch keine Umsätze. Laden Sie eine Abrechnung oder laufende Umsätze hoch oder "
+                 "erfassen Sie sie von Hand.",
+        "h_taksit_notu": "Raten zählen im Monat ihrer Abrechnung, andere Umsätze an ihrem Datum.",
+        "h_ay_bos": "Keine Umsätze in diesem Monat.",
         "sayfa_plan": "Monatsplan", "sayfa_birikim": "Meine Ersparnisse",
         "ayarlar": "Einstellungen", "ulke": "Land", "canli_tcmb": "Live-Daten der CBRT",
         "enflasyon": "Angenommene jährliche Inflation (%)",
@@ -427,7 +611,8 @@ KATEGORILER = {
            "Vergi ve Harç": "Taxes & fees", "Kredi ve Taksit": "Loans", "Taksitler": "Instalments",
            "Kişisel Bakım": "Personal care", "BES ve Birikim": "Pension & savings",
            "Transfer": "Transfer", "İade": "Refund", "Maaş": "Salary", "Diğer": "Other",
-           "Diğer Gelir": "Other income", "Faiz ve Getiri": "Interest & returns"},
+           "Diğer Gelir": "Other income", "Faiz ve Getiri": "Interest & returns",
+           "Gelen Transfer": "Incoming transfer", "Para Çekme": "Withdrawal"},
     "de": {"Market": "Lebensmittel", "Yeme-İçme": "Essen gehen", "Taksi ve Uber": "Taxi & Fahrdienste",
            "Ulaşım": "Verkehr", "Yakıt": "Kraftstoff", "Fatura": "Rechnungen", "Kira": "Miete",
            "Abonelik": "Abos", "Sağlık": "Gesundheit", "Eğitim": "Bildung", "Giyim": "Kleidung",
@@ -438,7 +623,8 @@ KATEGORILER = {
            "Kredi ve Taksit": "Kredite", "Taksitler": "Raten", "Kişisel Bakım": "Körperpflege",
            "BES ve Birikim": "Vorsorge & Sparen", "Transfer": "Überweisung", "İade": "Erstattung",
            "Maaş": "Gehalt", "Diğer": "Sonstiges", "Diğer Gelir": "Sonstige Einnahmen",
-           "Faiz ve Getiri": "Zinsen & Erträge"},
+           "Faiz ve Getiri": "Zinsen & Erträge", "Gelen Transfer": "Eingehende Überweisung",
+           "Para Çekme": "Abhebung"},
 }
 
 
@@ -463,3 +649,18 @@ def yuzde(dil: str, x: float, ondalik: int = 0) -> str:
     if dil == "de":
         return f"{sayi.replace('.', ',')} %"
     return f"{sayi}%"
+
+
+AYLAR = {
+    "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül",
+           "Ekim", "Kasım", "Aralık"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+           "October", "November", "December"],
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+           "Oktober", "November", "Dezember"],
+}
+
+
+def ay_adi(dil: str, yil: int, ay: int) -> str:
+    """'Aralık 2026' / 'December 2026' / 'Dezember 2026'."""
+    return f"{AYLAR.get(dil, AYLAR['tr'])[ay - 1]} {yil}"
