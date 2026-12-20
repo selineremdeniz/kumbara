@@ -22,6 +22,13 @@ A small terminal window opens and the panel opens in your browser. Closing that 
 The apps are not signed, so the system warns you the first time:
 
 - **Windows:** SmartScreen shows "Windows protected your PC". Click **More info → Run anyway**.
+- **macOS, easiest:** download and start it from **Terminal**. Files that Terminal downloads are not blocked, so no warning appears:
+
+  ```bash
+  cd ~/Downloads && curl -L -o kumbara-mac.zip https://github.com/selineremdeniz/kumbara/releases/latest/download/kumbara-macos-apple-silicon.zip && ditto -x -k kumbara-mac.zip . && ./kumbara/kumbara
+  ```
+
+  Next time, double-click `kumbara` in the `~/Downloads/kumbara` folder.
 - **macOS:** the app is not signed, so macOS blocks it and may call it *damaged*. It is not damaged. Remove the block **before unzipping**:
   1. Open **Terminal**, type `xattr -c ` with a space at the end, drag the downloaded zip into the window and press Enter. If the zip contains another zip, do the same for that one.
   2. Unzip it and double-click `kumbara` in the `kumbara` folder.
