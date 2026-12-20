@@ -37,10 +37,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Bağımlılıklar
-        run: python -m pip install ".[panel]" pyinstaller
+        # uv.lock ile kurulur: borsapy'nin istediği, PyPI'den kaldırılmış tradingview-screener
+        # pyproject.toml'daki [tool.uv] ayarıyla atlanır (pip bunu yapamaz)
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra panel --python "$(python -c 'import sys; print(sys.executable)')"
+          uv pip install pyinstaller
       - name: Derle
         working-directory: paketleme
-        run: pyinstaller kumbara.spec --noconfirm
+        run: uv run --no-sync pyinstaller kumbara.spec --noconfirm
       - name: Kısayollar (macOS)
         if: runner.os == 'macOS'
         working-directory: paketleme/dist/kumbara

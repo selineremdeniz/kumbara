@@ -34,10 +34,12 @@ Reading screenshots on Windows needs [Tesseract](https://github.com/UB-Mannheim/
 
 ```bash
 git clone https://github.com/selineremdeniz/kumbara && cd kumbara
-uv sync --extra panel        # or: pip install -e ".[panel]"
+uv sync --extra panel
 ```
 
-To build the desktop app yourself, run `pip install ".[panel]" pyinstaller`, then `cd paketleme && pyinstaller kumbara.spec`. The app is created in `paketleme/dist/kumbara/`. Publishing a GitHub release (or pushing a tag such as `v0.1.0`) builds the Windows and macOS apps on GitHub Actions and attaches them to that release.
+Install with [uv](https://docs.astral.sh/uv/), not plain `pip`. The `borsapy` dependency asks for `tradingview-screener`, which has been removed from PyPI; uv skips it through the setting in `pyproject.toml`, and kumbara does not use it.
+
+To build the desktop app yourself, run `uv sync --extra panel`, `uv pip install pyinstaller`, then `cd paketleme && uv run --no-sync pyinstaller kumbara.spec`. The app is created in `paketleme/dist/kumbara/`. Publishing a GitHub release (or pushing a tag such as `v0.1.0`) builds the Windows and macOS apps on GitHub Actions and attaches them to that release.
 
 ## The panel
 

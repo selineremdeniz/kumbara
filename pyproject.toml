@@ -41,6 +41,12 @@ kumbara = "kumbara.cli:app"
 requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+# borsapy'nin istediği tradingview-screener PyPI'den kaldırıldı; kumbara onu kullanmaz
+# (src/kumbara/__init__.py boş bir yer tutucu koyar). Bu satır onu kurulumdan çıkarır.
+override-dependencies = ["tradingview-screener; sys_platform == 'never'"]
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'", "sys_platform == 'win32'"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/kumbara"]
 
