@@ -40,7 +40,7 @@ def test_taksit_ekstrenin_ayina_yazilir():
 
 def test_hesap_hareketleri_gelen_transfer_ve_para_cekme():
     df = pd.DataFrame([
-        _islem(date(2026, 12, 1), "MAAS ODEMESI", 85_000.0, hesap="YK Vadesiz", tur="hesap"),
+        _islem(date(2026, 12, 1), "MAAS ODEMESI", 60_000.0, hesap="YK Vadesiz", tur="hesap"),
         _islem(date(2026, 12, 3), "FAST GELEN AHMET YILMAZ", 2_500.0, hesap="YK Vadesiz", tur="hesap"),
         _islem(date(2026, 12, 4), "ATM PARA CEKME", -1_000.0, hesap="YK Vadesiz", tur="hesap"),
         _islem(date(2026, 12, 5), "EFT GIDEN AYSE DEMIR", -700.0, hesap="YK Vadesiz", tur="hesap"),
