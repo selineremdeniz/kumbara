@@ -56,6 +56,17 @@ jobs:
           if find . -type l -lname '/*' | grep -q .; then
             echo "HATA: mutlak kısayol var"; find . -type l -lname '/*' -exec ls -l {} \;; exit 1
           fi
+      - name: Kısayolları gerçek dosyaya çevir (macOS)
+        # Bazı zip açıcılar kısayolları (symlink) kaybediyor; o zaman program Python'u bulamıyor.
+        # Kısayolların yerine gösterdikleri dosyalar konur: paket biraz büyür ama her yerde açılır.
+        if: runner.os == 'macOS'
+        working-directory: paketleme/dist
+        run: |
+          cp -RL kumbara kumbara-duz
+          rm -rf kumbara && mv kumbara-duz kumbara
+          echo "Kalan kısayol: $(find kumbara -type l | wc -l)"
+          test "$(find kumbara -type l | wc -l)" -eq 0
+          du -sh kumbara
       - name: Sıkıştır
         run: |
           cd paketleme/dist
